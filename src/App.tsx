@@ -1,204 +1,152 @@
-import React, { useState, useEffect } from 'react';
-import { EfemeridesCompletas } from '../data/efemerides-completas-integrais-v2.js';
-
-// Carregar dados VSOP87
-import MERCURIO from '../data/vsop87/MERCURIO.json';
-import VENUS from '../data/vsop87/VENUS.json';
-import EARTH from '../data/vsop87/EARTH.json';
-import MARS from '../data/vsop87/MARS.json';
-import JUPITER from '../data/vsop87/JUPITER.json';
-import SATURN from '../data/vsop87/SATURN.json';
-import URANUS from '../data/vsop87/URANUS.json';
-import NEPTUNE from '../data/vsop87/NEPTUNE.json';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, BookOpen, Sparkles, Settings, Sun, Moon } from 'lucide-react';
-
-// Componentes principais
-import RitualPage from './pages/RitualPage';
-import CalendarioPage from './pages/CalendarioPage';
-import EstudoPage from './pages/EstudoPage';
-import HinosPage from './pages/HinosPage';
-import ZodiacalPage from './pages/ZodiacalPage';
-
-type AppMode = 'ritual' | 'calendario' | 'estudo' | 'hinos' | 'zodiacal';
-
-interface TabConfig {
-  id: AppMode;
-  name: string;
-  icon: React.ReactNode;
-  description: string;
-}
-
-const TABS: TabConfig[] = [
-  {
-    id: 'ritual',
-    name: 'Ritual',
-    icon: <Sparkles className="w-5 h-5" />,
-    description: 'O que fazer agora'
-  },
-  {
-    id: 'calendario',
-    name: 'Calendário',
-    icon: <Calendar className="w-5 h-5" />,
-    description: 'Planejar o futuro'
-  },
-  {
-    id: 'estudo',
-    name: 'Estudo',
-    icon: <BookOpen className="w-5 h-5" />,
-    description: 'Conhecimento profundo'
-  },
-  {
-    id: 'hinos',
-    name: 'Hinos',
-    icon: <Sun className="w-5 h-5" />,
-    description: 'Hinos Órficos'
-  },
-  {
-    id: 'zodiacal',
-    name: 'Zodiacal',
-    icon: <Moon className="w-5 h-5" />,
-    description: 'Magia Zodiacal'
-  }
-];
+import React, { useState } from 'react';
+import CalendarioOtimizado from './components/CalendarioOtimizado';
 
 function App() {
-  const [activeMode, setActiveMode] = useState<AppMode>('ritual');
-  const [parchmentMode, setParchmentMode] = useState(false);
-  const [hemisphere, setHemisphere] = useState<'norte' | 'sul'>('sul');
-  const [density, setDensity] = useState<'compacta' | 'confortavel'>('confortavel');
+  const [activeMode, setActiveMode] = useState<'ritual' | 'calendario' | 'estudo' | 'hinos' | 'zodiacal'>('ritual');
 
   const renderActivePage = () => {
     switch (activeMode) {
-      case 'ritual':
-        return <RitualPage density={density} />;
       case 'calendario':
-        return <CalendarioPage hemisphere={hemisphere} />;
-      case 'estudo':
-        return <EstudoPage />;
-      case 'hinos':
-        return <HinosPage />;
-      case 'zodiacal':
-        return <ZodiacalPage />;
+        return <CalendarioOtimizado />;
+      case 'ritual':
+        return (
+          <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
+            <div className="max-w-4xl mx-auto">
+              <div className="text-center mb-8">
+                <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-4">
+                  🌟 AURORA SAGRADA
+                </h1>
+                <p className="text-purple-200 text-lg">Guia Astromágico em Tempo Real</p>
+              </div>
+              
+              <div className="bg-gradient-to-br from-purple-900/40 to-blue-900/40 backdrop-blur-sm border border-purple-500/30 rounded-xl p-6">
+                <h2 className="text-2xl font-bold text-purple-100 mb-4">✨ Céu Atual</h2>
+                <p className="text-purple-200 mb-4">terça-feira, 16 de setembro de 2025</p>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="bg-purple-800/40 rounded-lg p-4">
+                    <h3 className="text-purple-300 font-medium mb-2 flex items-center gap-2">
+                      ☉ Sol em Virgem
+                    </h3>
+                    <p className="text-purple-100 text-sm">
+                      Foco na organização e perfeição. Tempo de análise detalhada e melhoria pessoal.
+                    </p>
+                  </div>
+                  
+                  <div className="bg-purple-800/40 rounded-lg p-4">
+                    <h3 className="text-purple-300 font-medium mb-2 flex items-center gap-2">
+                      ☽ Lua em Peixes
+                    </h3>
+                    <p className="text-purple-100 text-sm">
+                      Intuição elevada e sensibilidade emocional. Conexão com o inconsciente.
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="mt-6 text-center">
+                  <p className="text-purple-300 text-sm">
+                    Clique em "Calendário" para ver informações astrológicas detalhadas de cada dia
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
       default:
-        return <RitualPage density={density} />;
+        return (
+          <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
+            <div className="max-w-4xl mx-auto">
+              <div className="text-center">
+                <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-4">
+                  🌟 AURORA SAGRADA
+                </h1>
+                <p className="text-purple-200 text-lg mb-8">Funcionalidade em desenvolvimento</p>
+                <p className="text-purple-300">
+                  Use o "Calendário" para ver informações astrológicas completas
+                </p>
+              </div>
+            </div>
+          </div>
+        );
     }
   };
 
   return (
-    <div className={`min-h-screen aurora-starfield ${parchmentMode ? 'parchment-mode' : ''}`}>
-      {/* Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-[#661D48]/80 border-b border-[#DAA520]/20">
+    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+      {/* Header de Navegação */}
+      <header className="bg-gradient-to-r from-purple-900/50 to-blue-900/50 backdrop-blur-sm border-b border-purple-500/30">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            {/* Logo */}
-            <motion.div 
-              className="flex items-center space-x-3"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#DAA520] to-[#B2D1B1] flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-[#0B1836]" />
+            <div className="flex items-center space-x-4">
+              <div className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                🌟 AURORA SAGRADA
               </div>
-              <h1 className="aurora-title text-xl">Aurora Sagrada</h1>
-            </motion.div>
-
-            {/* Navigation Tabs */}
-            <nav className="flex items-center space-x-1 bg-[#0B1836]/50 rounded-xl p-1">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveMode(tab.id)}
-                  className={`
-                    flex items-center space-x-2 px-4 py-2 rounded-lg transition-all duration-200
-                    ${activeMode === tab.id 
-                      ? 'bg-[#DAA520] text-[#0B1836] shadow-lg' 
-                      : 'text-[#F2EAFF] hover:bg-[#661D48]/50'
-                    }
-                  `}
-                  title={tab.description}
-                >
-                  {tab.icon}
-                  <span className="font-medium">{tab.name}</span>
-                </button>
-              ))}
-            </nav>
-
-            {/* Controls */}
-            <div className="flex items-center space-x-2">
-              {/* Hemisphere Toggle */}
-              <button
-                onClick={() => setHemisphere(hemisphere === 'norte' ? 'sul' : 'norte')}
-                className="aurora-btn p-2"
-                title={`Hemisfério ${hemisphere === 'norte' ? 'Norte' : 'Sul'}`}
-              >
-                {hemisphere === 'norte' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-
-              {/* Parchment Mode Toggle */}
-              <button
-                onClick={() => setParchmentMode(!parchmentMode)}
-                className={`
-                  p-2 rounded-lg transition-all duration-200
-                  ${parchmentMode 
-                    ? 'bg-[#F2EAFF] text-[#661D48]' 
-                    : 'bg-[#661D48]/50 text-[#F2EAFF] hover:bg-[#661D48]'
-                  }
-                `}
-                title="Modo Pergaminho"
-              >
-                <BookOpen className="w-4 h-4" />
-              </button>
-
-              {/* Settings */}
-              <button
-                onClick={() => setDensity(density === 'compacta' ? 'confortavel' : 'compacta')}
-                className="aurora-btn p-2"
-                title={`Densidade ${density}`}
-              >
-                <Settings className="w-4 h-4" />
-              </button>
             </div>
+            
+            <nav className="flex space-x-2">
+              <button
+                onClick={() => setActiveMode('ritual')}
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  activeMode === 'ritual'
+                    ? 'bg-purple-600 text-white'
+                    : 'bg-purple-600/20 text-purple-200 hover:bg-purple-600/40'
+                }`}
+              >
+                ⚡ Ritual
+              </button>
+              
+              <button
+                onClick={() => setActiveMode('calendario')}
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  activeMode === 'calendario'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-blue-600/20 text-blue-200 hover:bg-blue-600/40'
+                }`}
+              >
+                📅 Calendário
+              </button>
+              
+              <button
+                onClick={() => setActiveMode('estudo')}
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  activeMode === 'estudo'
+                    ? 'bg-green-600 text-white'
+                    : 'bg-green-600/20 text-green-200 hover:bg-green-600/40'
+                }`}
+              >
+                📚 Estudo
+              </button>
+              
+              <button
+                onClick={() => setActiveMode('hinos')}
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  activeMode === 'hinos'
+                    ? 'bg-yellow-600 text-white'
+                    : 'bg-yellow-600/20 text-yellow-200 hover:bg-yellow-600/40'
+                }`}
+              >
+                🎵 Hinos
+              </button>
+              
+              <button
+                onClick={() => setActiveMode('zodiacal')}
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  activeMode === 'zodiacal'
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-indigo-600/20 text-indigo-200 hover:bg-indigo-600/40'
+                }`}
+              >
+                ⭐ Zodiacal
+              </button>
+            </nav>
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="relative">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeMode}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-          >
-            {activeMode === 'ritual' && <RitualPage />}
-            {activeMode === 'calendario' && <CalendarioPage />}
-            {activeMode === 'estudo' && <EstudoPage />}
-            {activeMode === 'hinos' && <OrphicHymns />}
-            {activeMode === 'zodiacal' && <ZodiacalMagic />}
-          </motion.div>
-        </AnimatePresence>
+      {/* Conteúdo Principal */}
+      <main>
+        {renderActivePage()}
       </main>
-
-      {/* Footer */}
-      <footer className="mt-16 pb-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="aurora-divider mb-6"></div>
-          <div className="text-center">
-            <p className="aurora-text-muted text-sm">
-              Aurora Sagrada © 2024 • Guia Astromágico em Tempo Real
-            </p>
-            <p className="aurora-text-muted text-xs mt-2">
-              Hemisfério {hemisphere === 'norte' ? 'Norte' : 'Sul'} • 
-              Modo {parchmentMode ? 'Pergaminho' : 'Noturno'} • 
-              Densidade {density}
-            </p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
