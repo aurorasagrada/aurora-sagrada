@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import CalendarioOtimizado from './components/CalendarioOtimizado';
+import CalendarioMagico from './components/CalendarioMagico';
+import HinosFuncionais from './components/HinosFuncionais';
 
 function App() {
   const [activeMode, setActiveMode] = useState<'ritual' | 'calendario' | 'estudo' | 'hinos' | 'zodiacal'>('ritual');
@@ -7,7 +8,9 @@ function App() {
   const renderActivePage = () => {
     switch (activeMode) {
       case 'calendario':
-        return <CalendarioOtimizado />;
+        return <CalendarioMagico />;
+      case 'hinos':
+        return <HinosFuncionais />;
       case 'ritual':
         return (
           <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 p-4">
