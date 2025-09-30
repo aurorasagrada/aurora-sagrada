@@ -11,6 +11,8 @@ import DeusaDoDia from '../components/DeusaDoDia';
 import AspectosHoje from '../components/AspectosHoje';
 import ProximosEsbats from '../components/ProximosEsbats';
 import { InterpretacaoTransitos } from '../components/InterpretacaoTransitos';
+import RituaisSugeridos from '../components/RituaisSugeridos';
+import RecursosAvancados from '../components/RecursosAvancados';
 
 interface RitualPageProps {
   density: 'compacta' | 'confortavel';
@@ -158,6 +160,28 @@ export default function RitualPage({ density }: RitualPageProps) {
           </motion.div>
         )}
 
+        {/* Linha 7: Rituais Sugeridos */}
+        {!essentialMode && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+          >
+            <RituaisSugeridos />
+          </motion.div>
+        )}
+
+        {/* Linha 8: Recursos Avançados */}
+        {!essentialMode && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+          >
+            <RecursosAvancados />
+          </motion.div>
+        )}
+
         {/* Rodapé: Deusa do Dia */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -201,4 +225,3 @@ export default function RitualPage({ density }: RitualPageProps) {
     </div>
   );
 }
-

@@ -8,10 +8,20 @@ Um webapp completo de astrologia e magia com design whimsigoth gótico-celestial
 
 ## 🌟 Características Principais
 
-### ⭐ **Três Modos de Uso**
+### ⭐ **Cinco Modos de Uso Completos**
 - **🔮 Ritual** - Dashboard com informações em tempo real
 - **📅 Calendário** - Planejamento mágico mensal com filtros
-- **📚 Estudo** - Base de conhecimento astrológico expandível
+- **📚 Estudo** - Base de conhecimento astrológico expandível com recursos avançados
+- **🎵 Hinos** - Coleção completa de Hinos Órficos com correspondências
+- **♈ Zodiacal** - Magia zodiacal completa para todos os 12 signos
+
+### 🚀 **Novos Recursos Avançados (v2.0)**
+- **Aspectos Planetários Avançados**: Análise detalhada com filtros por tipo e intensidade
+- **Mansões Lunares Completas**: 28 mansões árabes com correspondências mágicas
+- **Trânsitos em Tempo Real**: Monitoramento de trânsitos planetários com alertas
+- **Monitor de Performance**: Sistema integrado de monitoramento de performance
+- **Cache Inteligente**: Otimização automática de cálculos astrológicos
+- **Lazy Loading**: Carregamento otimizado de componentes pesados
 
 ### 🎨 **Design Aurora Sagrada**
 - **Paleta Whimsigoth**: Vinho profundo (#661D48), Azul-noite (#0B1836), Dourado alquímico (#DAA520)

@@ -1,6 +1,29 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Search, BookOpen, Star, Gem, Beaker, Leaf, Calendar as CalendarIcon, Globe } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  Search, 
+  BookOpen, 
+  Star, 
+  Gem, 
+  Beaker, 
+  Leaf, 
+  Calendar as CalendarIcon, 
+  Globe,
+  Zap,
+  Moon,
+  Orbit,
+  Settings,
+  ArrowLeft
+} from 'lucide-react';
+
+// Componentes avançados com lazy loading
+import { Suspense } from 'react';
+import { 
+  AspectosAvancados, 
+  MansoesLunares, 
+  TransitosAvancados,
+  LoadingSpinner 
+} from '../components/LazyComponents';
 
 interface StudySection {
   id: string;
@@ -13,6 +36,30 @@ interface StudySection {
 
 const STUDY_SECTIONS: StudySection[] = [
   {
+    id: 'aspectos-avancados',
+    title: 'Aspectos Avançados',
+    description: 'Análise detalhada de aspectos planetários',
+    icon: <Zap className="w-6 h-6" />,
+    color: 'bg-yellow-500/20 border-yellow-500/50',
+    items: 45
+  },
+  {
+    id: 'mansoes-lunares',
+    title: 'Mansões Lunares',
+    description: '28 mansões árabes completas',
+    icon: <Moon className="w-6 h-6" />,
+    color: 'bg-blue-500/20 border-blue-500/50',
+    items: 28
+  },
+  {
+    id: 'transitos-avancados',
+    title: 'Trânsitos Avançados',
+    description: 'Monitoramento de trânsitos planetários',
+    icon: <Orbit className="w-6 h-6" />,
+    color: 'bg-green-500/20 border-green-500/50',
+    items: 120
+  },
+  {
     id: 'glossario',
     title: 'Glossário',
     description: 'Termos astrológicos e mágicos',
@@ -22,7 +69,7 @@ const STUDY_SECTIONS: StudySection[] = [
   },
   {
     id: 'mansoes',
-    title: 'Mansões Lunares',
+    title: 'Mansões Tradicionais',
     description: '28 mansões árabes com selos',
     icon: <Star className="w-6 h-6" />,
     color: 'bg-[#B2D1B1]/20 border-[#B2D1B1]/50',
@@ -81,11 +128,72 @@ const STUDY_SECTIONS: StudySection[] = [
 export default function EstudoPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSection, setSelectedSection] = useState<string | null>(null);
+  const [dataNascimento, setDataNascimento] = useState<Date>(new Date('1990-01-01'));
 
   const filteredSections = STUDY_SECTIONS.filter(section =>
     section.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
     section.description.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const renderAdvancedComponent = () => {
+    switch (selectedSection) {
+      case 'aspectos-avancados':
+        return (
+          <Suspense fallback={<LoadingSpinner />}>
+            <AspectosAvancados />
+          </Suspense>
+        );
+      case 'mansoes-lunares':
+        return (
+          <Suspense fallback={<LoadingSpinner />}>
+            <MansoesLunares />
+          </Suspense>
+        );
+      case 'transitos-avancados':
+        return (
+          <Suspense fallback={<LoadingSpinner />}>
+            <TransitosAvancados dataNascimento={dataNascimento} />
+          </Suspense>
+        );
+      default:
+        return null;
+    }
+  };
+
+  // Se uma seção avançada está selecionada, renderizar o componente específico
+  if (selectedSection && ['aspectos-avancados', 'mansoes-lunares', 'transitos-avancados'].includes(selectedSection)) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="mb-6">
+          <button
+            onClick={() => setSelectedSection(null)}
+            className="aurora-btn-secondary flex items-center mb-4"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Voltar ao Estudo
+          </button>
+          <h2 className="aurora-title text-2xl mb-2">
+            {STUDY_SECTIONS.find(s => s.id === selectedSection)?.title}
+          </h2>
+          <p className="aurora-text-muted">
+            {STUDY_SECTIONS.find(s => s.id === selectedSection)?.description}
+          </p>
+        </div>
+        
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedSection}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5 }}
+          >
+            {renderAdvancedComponent()}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
